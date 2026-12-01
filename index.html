@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e9cbd3">
+<title>24 días de amor 🎀</title>
+<style>
+:root {
+  color-scheme: light;
+  --rosa: #bd8597;
+  --malva: #89465f;
+  --dorado: #c5a164;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top,
+    #fff5ef, #ebcdd5 60%, #dfb7c4);
+  color: #81465d;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+main {
+  max-width: 560px;
+  margin: auto;
+  padding: 35px 16px;
+  position: relative;
+  z-index: 1;
+}
+.fecha {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #916479;
+}
+.adorno {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin: 20px auto 10px;
+  color: var(--dorado);
+  font-size: 28px;
+}
+.adorno svg {
+  display: block;
+  width: 85px;
+  height: 102px;
+}
+h1 {
+  font-size: clamp(30px, 8vw, 42px);
+  font-weight: normal;
+  line-height: 1.2;
+  margin: 18px 0;
+  color: var(--malva);
+  text-shadow: 0 2px 10px white;
+}
+.subtitulo {
+  font-size: 23px;
+  font-style: italic;
+  color: #91576d;
+}
+.intro {
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 16px 0;
+  color: #825064;
+}
+.calendario {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 30px auto;
+}
+.puerta {
+  appearance: none;
+  position: relative;
+  display: grid;
+  grid-template-rows: 26px 1fr 20px;
+  justify-items: center;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  min-height: 108px;
+  aspect-ratio: .83;
+  padding: 9px 2px;
+  border: 1px solid #c79e91;
+  border-radius: 10px;
+  background: linear-gradient(145deg,
+    #fff9ef, #f1dce2);
+  color: #94586d;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 3px 9px #9d66752a,
+    inset 0 1px 4px white;
+}
+.puerta:nth-child(4n+2) {
+  background: linear-gradient(140deg,
+    #c896a8, #a96e85);
+  color: #fff9f3;
+}
+.puerta:nth-child(4n+3) {
+  background: linear-gradient(145deg,
+    #f6e4eb, #dfb6c5);
+}
+.puerta:nth-child(4n) {
+  background: linear-gradient(145deg,
+    #fff9ef, #eedbcc);
+}
+.puerta::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid #bfa16a88;
+  border-radius: 6px;
+  pointer-events: none;
+}
+.puerta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg,
+    transparent 35%, #ffffff66 49%,
+    transparent 63%);
+  animation: brillo 8s infinite;
+  pointer-events: none;
+}
+.puerta:nth-child(3n)::after {
+  animation-delay: 2s;
+}
+.puerta:nth-child(5n)::after {
+  animation-delay: 4s;
+}
+.puerta.disponible {
+  outline: 2px solid #c9a05c;
+  box-shadow: 0 0 18px #fff1a9;
+}
+.puerta.especial {
+  background: linear-gradient(140deg,
+    #b97c94, #995d76);
+  color: #fff3dc;
+}
+.simbolo {
+  font: 21px/26px Georgia, serif;
+}
+.numero {
+  font: 32px/1 Georgia, serif;
+}
+.estado {
+  font: 10px/14px Arial, sans-serif;
+  white-space: nowrap;
+}
+.decoracion {
+  color: #b48a54;
+  font-size: 23px;
+  letter-spacing: 5px;
+}
+.nieve, .destello {
+  position: fixed;
+  pointer-events: none;
+  z-index: 2;
+  color: white;
+  text-shadow: 0 0 7px white;
+}
+.nieve {
+  top: -35px;
+  animation: nevar linear infinite;
+}
+.destello {
+  color: #fff9e4;
+  text-shadow: 0 0 8px white,
+    0 0 14px #f6d188;
+  animation: titilar 3s infinite;
+}
+dialog {
+  color-scheme: light;
+  background: #fff6ed;
+  color: #794359;
+  border: 1px solid #c7a174;
+  outline: 4px solid #fff6ed;
+  border-radius: 14px;
+  width: calc(100% - 48px);
+  max-width: 380px;
+  max-height: 85dvh;
+  padding: 28px 22px;
+  text-align: center;
+  box-shadow: 0 15px 50px #653f4c55;
+}
+dialog[open] {
+  animation: aparecer .35s ease-out;
+}
+dialog::backdrop {
+  background: #77465399;
+  backdrop-filter: blur(5px);
+}
+dialog h2 {
+  color: #82475f;
+  font: normal 26px/1.3 Georgia, serif;
+}
+dialog p {
+  color: #794359;
+  font: 16px/1.8 Georgia, serif;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.cerrar {
+  background: #a66c84;
+  color: white;
+  border: 1px solid #b78b73;
+  border-radius: 30px;
+  padding: 13px 24px;
+  cursor: pointer;
+  font: 16px Georgia, serif;
+}
+.regalo-imagen {
+  width: 100%;
+  border-radius: 10px;
+  margin: 12px 0;
+}
+.regalo-link {
+  display: block;
+  color: #89465f;
+  margin: 15px 0;
+}
+@keyframes nevar {
+  0% {
+    transform: translate(0,-30px) rotate(0);
+    opacity: 0;
+  }
+  10% { opacity: .85; }
+  90% { opacity: .75; }
+  100% {
+    transform: translate(35px,110vh) rotate(200deg);
+    opacity: 0;
+  }
+}
+@keyframes titilar {
+  0%,100% { opacity: .15; transform: scale(.6); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+@keyframes brillo {
+  0%,65% { transform: translateX(-130%); }
+  85%,100% { transform: translateX(130%); }
+}
+@keyframes aparecer {
+  from { opacity: 0; transform: scale(.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media(max-width: 380px) {
+  .calendario { gap: 6px; }
+  .estado { font-size: 8px; }
+  .numero { font-size: 27px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  *, *::after { animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<main>
+  <div class="fecha">DICIEMBRE · 2026</div>
+
+  <div class="adorno">
+    <span>✧</span>
+    <svg viewBox="0 0 100 120"
+      xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="rosa"
+          x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#f0cbd8"/>
+          <stop offset="1" stop-color="#b67c92"/>
+        </linearGradient>
+      </defs>
+      <path d="M46 99h8v10h-8z" fill="#bc997c"/>
+      <path d="M50 22Q40 40 26 48Q37 51 41 48
+        Q28 65 17 71Q27 75 35 70Q22 88 8 96
+        Q50 107 92 96Q78 88 65 70Q73 75 83 71
+        Q72 65 59 48Q63 51 74 48Q60 40 50 22Z"
+        fill="url(#rosa)" stroke="#bc8c9d"/>
+      <path d="M50 5l2.8 6 6.7 1-4.8 4.6
+        1.2 6.5-5.9-3.1-5.9 3.1 1.2-6.5
+        -4.8-4.6 6.7-1z" fill="#c5a164"/>
+      <path d="M33 47Q52 60 67 58
+        M24 74Q48 91 78 83"
+        stroke="#fff0cf" stroke-width="1.2"
+        fill="none"/>
+      <g fill="#fff6e8" stroke="#d3b183"
+        stroke-width=".7">
+        <circle cx="43" cy="45" r="2.5"/>
+        <circle cx="61" cy="63" r="2.7"/>
+        <circle cx="32" cy="81" r="2.5"/>
+        <circle cx="69" cy="91" r="2.5"/>
+        <circle cx="49" cy="77" r="2"/>
+      </g>
+      <g stroke="#fff3ee" stroke-width="1.4"
+        fill="#f7dce4">
+        <path d="M50 34C30 14 25 40 50 34
+          C75 40 70 14 50 34Z"/>
+        <path d="M49 34Q44 43 37 49L43 47
+          L45 52L51 35M51 34Q56 43 63 49
+          L57 47L55 52L49 35"/>
+      </g>
+      <circle cx="50" cy="34" r="3"
+        fill="#c68fa4"/>
+    </svg>
+    <span>✧</span>
+  </div>
+
+  <h1>24 días de amor</h1>
+  <div class="subtitulo">
+    Para Sasha, mi enanita.
+  </div>
+
+  <p class="intro">
+    Ocho años juntos y toda una vida por delante.
+    <br>
+    Un pedacito de mi amor, cada día.
+  </p>
+
+  <div class="calendario" id="calendario"></div>
+
+  <div class="decoracion">✧ ♡ ✧</div>
+  <p class="intro" id="progreso"></p>
+  <p class="intro">
+    <i>Con todo mi amor, Santi.</i>
+  </p>
+</main>
+
+<dialog id="carta">
+  <div class="decoracion">✧ ✦ ✧</div>
+  <div id="icono" style="font-size:42px;margin-top:12px">
+  </div>
+  <h2 id="titulo"></h2>
+  <p id="mensaje"></p>
+  <img id="foto" class="regalo-imagen"
+    alt="Nuestro recuerdo" hidden>
+  <a id="enlace" class="regalo-link"
+    target="_blank" rel="noopener noreferrer"
+    hidden>Ver sorpresa ♡</a>
+  <div class="decoracion"
+    style="margin:20px">✧ ♡ ✧</div>
+  <button class="cerrar" id="cerrar">
+    Volver al calendario
+  </button>
+</dialog>
+
+<script>
+
+// REGALOS: iremos completando esta sección.
+const regalos = {
+  // 1: {
+  //   titulo: "Mi primer regalo",
+  //   mensaje: "Nuestra primera carta..."
+  // },
+};
+
+const simbolos = [
+  '🎀','✧','♡','❄','☆','🎀','♡','✦'
+];
+
+const clave = '24-dias-de-amor-2026';
+let abiertos = new Set();
+
+try {
+  abiertos = new Set(
+    JSON.parse(localStorage.getItem(clave) || '[]')
+  );
+} catch(e) {}
+
+function diaActual() {
+  const partes = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Argentina/Buenos_Aires',
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric'
+  }).formatToParts(new Date());
+
+  const obtener = tipo =>
+    Number(partes.find(p => p.type === tipo).value);
+
+  const fecha = obtener('year') * 10000
+    + obtener('month') * 100
+    + obtener('day');
+
+  if (fecha < 20261201) return 0;
+  if (fecha >= 20261224) return 24;
+  return obtener('day');
+}
+
+function dibujar() {
+  const hoy = diaActual();
+  const calendario = document.getElementById('calendario');
+  calendario.replaceChildren();
+
+  for (let n = 1; n <= 24; n++) {
+    const puerta = document.createElement('button');
+    puerta.className = 'puerta';
+    puerta.setAttribute('aria-label', 'Regalo del día ' + n);
+
+    if (n === 24) puerta.classList.add('especial');
+    if (n <= hoy && regalos[n]) {
+      puerta.classList.add('disponible');
+    }
+
+    let estado = '🔒 Bloqueado';
+    if (n <= hoy && regalos[n]) {
+      estado = abiertos.has(n) ? '♡ Abierto' : 'Abrir regalo';
+    } else if (n <= hoy) {
+      estado = 'Muy pronto ♡';
+    }
+
+    puerta.innerHTML =
+      '<span class="simbolo">' +
+      (n === 24 ? '🎀' : simbolos[(n-1)%8]) +
+      '</span><span class="numero">' + n +
+      '</span><span class="estado">' + estado +
+      '</span>';
+
+    puerta.onclick = () => abrir(n);
+    calendario.appendChild(puerta);
+  }
+
+  const disponibles = Object.keys(regalos)
+    .filter(n => Number(n) <= hoy).length;
+
+  document.getElementById('progreso').textContent =
+    hoy === 0
+      ? 'Nuestra Navidad comienza el 1 de diciembre.'
+      : disponibles + ' de 24 sorpresas disponibles';
+}
+
+function abrir(n) {
+  const hoy = diaActual();
+  const regalo = regalos[n];
+  const disponible = n <= hoy && regalo;
+  const foto = document.getElementById('foto');
+  const enlace = document.getElementById('enlace');
+
+  foto.hidden = true;
+  foto.removeAttribute('src');
+  enlace.hidden = true;
+  enlace.removeAttribute('href');
+
+  document.getElementById('icono').textContent =
+    disponible ? '💌' : '🎀';
+
+  if (disponible) {
+    document.getElementById('titulo').textContent =
+      regalo.titulo || 'Día ' + n;
+
+    document.getElementById('mensaje').textContent =
+      regalo.mensaje;
+
+    if (regalo.foto) {
+      foto.src = regalo.foto;
+      foto.hidden = false;
+    }
+
+    if (regalo.enlace) {
+      enlace.href = regalo.enlace;
+      enlace.hidden = false;
+    }
+
+    abiertos.add(n);
+    try {
+      localStorage.setItem(clave,
+        JSON.stringify([...abiertos]));
+    } catch(e) {}
+
+  } else {
+    document.getElementById('titulo').textContent =
+      'Paciencia, mi amor';
+
+    document.getElementById('mensaje').textContent =
+      n > hoy
+      ? 'Este regalito está esperando el ' + n +
+        ' de diciembre para encontrarse con vos.'
+      : 'Estoy preparando algo especial para vos. ♡';
+  }
+
+  document.getElementById('carta').showModal();
+}
+
+document.getElementById('cerrar').onclick = () => {
+  document.getElementById('carta').close();
+};
+
+document.getElementById('carta')
+  .addEventListener('close', dibujar);
+
+function decorar() {
+  for (let i = 0; i < 30; i++) {
+    const copo = document.createElement('span');
+    copo.className = 'nieve';
+    copo.setAttribute('aria-hidden', 'true');
+    copo.textContent = i % 3 === 0 ? '❅' : '❄';
+    copo.style.left = (i * 43 % 98) + '%';
+    copo.style.fontSize = (8 + i % 5 * 3) + 'px';
+    copo.style.animationDuration = (13 + i % 9) + 's';
+    copo.style.animationDelay = (-i * 1.73) + 's';
+    document.body.appendChild(copo);
+  }
+
+  for (let i = 0; i < 25; i++) {
+    const luz = document.createElement('span');
+    luz.className = 'destello';
+    luz.setAttribute('aria-hidden', 'true');
+    luz.textContent = i % 3 === 0 ? '✦' : '✧';
+    luz.style.left = (i * 37 % 97) + '%';
+    luz.style.top = (i * 19 % 98) + '%';
+    luz.style.fontSize = (7 + i % 4 * 4) + 'px';
+    luz.style.animationDelay = (-i * .37) + 's';
+    document.body.appendChild(luz);
+  }
+}
+
+dibujar();
+decorar();
+setInterval(dibujar, 30000);
+</script>
+
+</body>
+</html>
