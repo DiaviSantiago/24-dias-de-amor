@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#e9cbd3">
-<title>24 días de amor 🎀</title>
+<title>25 días de amor 🎀</title>
 <style>
 :root {
   color-scheme: light;
@@ -259,6 +259,13 @@ dialog p {
   [hidden] {
   display: none !important;
 }
+.puerta.especial {
+  grid-column: 1 / -1;
+  aspect-ratio: auto;
+  min-height: 155px;
+  border: 2px solid #c5a164;
+  box-shadow: 0 0 20px #e7c88d88;
+}
 </style>
 </head>
 <body>
@@ -312,7 +319,7 @@ dialog p {
     <span>✧</span>
   </div>
 
-  <h1>24 días de amor</h1>
+  <h1>25 días de amor</h1>
   <div class="subtitulo">
     Para Sasha, mi enanita.
   </div>
@@ -363,7 +370,7 @@ El año pasado te regalé un calendario de Adviento y este año no quería no re
 
 Este año quería regalarte algo diferente. Algo que no se pudiera comprar en cualquier lugar, sino algo hecho especialmente para vos, con mucho amor y dedicación.
 
-Por eso decidí hacerte este calendario de Adviento. Durante los próximos 24 días vas a tener una pequeña sorpresa que preparé pensando en vos.
+Por eso decidí hacerte este calendario de Adviento. Durante los próximos 25 días vas a tener una pequeña sorpresa que preparé pensando en vos.
 
 Después de ocho años juntos, me sigue haciendo ilusión sorprenderte, verte sonreír y hacerte sentir lo mucho que te amo.
 
@@ -409,7 +416,7 @@ function diaActual() {
     + obtener('day');
 
   if (fecha < 20261201) return 0;
-  if (fecha >= 20261224) return 24;
+  if (fecha >= 20261225) return 25;
   return obtener('day');
 }
 
@@ -418,12 +425,12 @@ function dibujar() {
   const calendario = document.getElementById('calendario');
   calendario.replaceChildren();
 
-  for (let n = 1; n <= 24; n++) {
+  for (let n = 1; n <= 25; n++) {
     const puerta = document.createElement('button');
     puerta.className = 'puerta';
     puerta.setAttribute('aria-label', 'Regalo del día ' + n);
 
-    if (n === 24) puerta.classList.add('especial');
+    if (n === 25) puerta.classList.add('especial');
     if (n <= hoy && regalos[n]) {
       puerta.classList.add('disponible');
     }
@@ -437,7 +444,7 @@ function dibujar() {
 
     puerta.innerHTML =
       '<span class="simbolo">' +
-      (n === 24 ? '🎀' : simbolos[(n-1)%8]) +
+      (n === 25 ? '🎀' : simbolos[(n-1)%8]) +
       '</span><span class="numero">' + n +
       '</span><span class="estado">' + estado +
       '</span>';
@@ -452,7 +459,7 @@ function dibujar() {
   document.getElementById('progreso').textContent =
     hoy === 0
       ? 'Nuestra Navidad comienza el 1 de diciembre.'
-      : disponibles + ' de 24 sorpresas disponibles';
+      : disponibles + ' de 25 sorpresas disponibles';
 }
 
 function abrir(n) {
