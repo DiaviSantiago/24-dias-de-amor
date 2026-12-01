@@ -256,6 +256,9 @@ dialog p {
 @media(prefers-reduced-motion: reduce) {
   *, *::after { animation: none !important; }
 }
+  [hidden] {
+  display: none !important;
+}
 </style>
 </head>
 <body>
@@ -491,14 +494,15 @@ function abrir(n) {
     } catch(e) {}
 
   } else {
-    document.getElementById('titulo').textContent =
-      'Paciencia, mi amor';
 
-    document.getElementById('mensaje').textContent =
-      n > hoy
-      ? 'Este regalito está esperando el ' + n +
-        ' de diciembre para encontrarse con vos.'
-      : 'Estoy preparando algo especial para vos. ♡';
+document.getElementById('titulo').textContent =
+  '¡No seas ansiosa, mi amor!';
+
+document.getElementById('mensaje').textContent =
+  n > hoy
+  ? 'Te conozco enanita. JAJAJA.\n\nEste regalito se abre el ' + n + ' de diciembre. Un poquito de paciencia, que cada sorpresa está hecha con mucho amor para vos. ♡'
+  : 'Estoy preparando algo especial para vos. ♡';
+
   }
 
   document.getElementById('carta').showModal();
