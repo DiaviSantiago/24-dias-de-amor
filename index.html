@@ -266,6 +266,7 @@ dialog p {
   border: 2px solid #c5a164;
   box-shadow: 0 0 20px #e7c88d88;
 }
+.regalo-imagen.polaroid { background: white; padding: 10px 10px 32px; border-radius: 2px; box-shadow: 0 4px 14px #79435944; }
 </style>
 </head>
 <body>
@@ -362,6 +363,11 @@ dialog p {
 // REGALOS: iremos completando esta sección.
 
 const regalos = {
+  2: {
+  "titulo": "Antes de que existiera un nosotros ♡",
+  "mensaje": "17 de junio de 2018 — 02:35 hs.\n\n¿Te acordás de esta foto, enanita?\n\nNuestra primera foto juntos, que encima te saqué sin que quisieras.\n\nEn ese momento todavía no éramos novios. Como bien sabés, nunca fui muy bueno seduciendo, pero hacía lo que podía para acercarme a vos. Y sacarnos una foto fue una de las tantas cosas que se me ocurrieron.\n\nQuién diría que esa foto terminaría siendo la primera de tantas que tenemos juntos.\n\nMe da mucha ternura mirar esta foto y pensar en todo lo que vivimos desde entonces. Éramos dos nenes que todavía no tenían idea de todo lo que les esperaba.\n\nHoy, más de ocho años después, puedo decir que valió la pena cada uno de mis intentos por acercarme a vos.\n\nSi pudiera volver a esa noche, volvería a intentar conquistarte, seguramente con la misma poca habilidad de siempre. JAJAJA.\n\nTe amo, mi enanita. ♡",
+  "foto": "dia-2.jpg"
+},
   1: {
     titulo: "Una Navidad diferente ♡",
     mensaje: `Hola, mi enanita.
@@ -470,6 +476,8 @@ function abrir(n) {
   const enlace = document.getElementById('enlace');
 
   foto.hidden = true;
+  foto.classList.toggle('polaroid', n === 2);
+  foto.onerror = () => { foto.hidden = true; };
   foto.removeAttribute('src');
   enlace.hidden = true;
   enlace.removeAttribute('href');
