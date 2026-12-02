@@ -366,7 +366,8 @@ const regalos = {
   2: {
   "titulo": "Antes de que existiera un nosotros ♡",
   "mensaje": "17 de junio de 2018 — 02:35 hs.\n\n¿Te acordás de esta foto, enanita?\n\nNuestra primera foto juntos, que encima te saqué sin que quisieras.\n\nEn ese momento todavía no éramos novios. Como bien sabés, nunca fui muy bueno seduciendo, pero hacía lo que podía para acercarme a vos. Y sacarnos una foto fue una de las tantas cosas que se me ocurrieron.\n\nQuién diría que esa foto terminaría siendo la primera de tantas que tenemos juntos.\n\nMe da mucha ternura mirar esta foto y pensar en todo lo que vivimos desde entonces. Éramos dos nenes que todavía no tenían idea de todo lo que les esperaba.\n\nHoy, más de ocho años después, puedo decir que valió la pena cada uno de mis intentos por acercarme a vos.\n\nSi pudiera volver a esa noche, volvería a intentar conquistarte, seguramente con la misma poca habilidad de siempre. JAJAJA.\n\nTe amo, mi enanita. ♡",
-  "foto": "dia-2.jpg"
+  "foto": "dia-2.jpg",
+  "enlace": "https://www.youtube.com/watch?v=sdQGnnS5Lqo"
 },
   1: {
     titulo: "Una Navidad diferente ♡",
@@ -499,6 +500,7 @@ function abrir(n) {
 
     if (regalo.enlace) {
       enlace.href = regalo.enlace;
+      enlace.textContent = n === 2 ? '♫ Escuchar Wanda Nara ♡' : 'Ver sorpresa ♡';
       enlace.hidden = false;
     }
 
