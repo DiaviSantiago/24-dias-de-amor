@@ -267,6 +267,11 @@ dialog p {
   box-shadow: 0 0 20px #e7c88d88;
 }
 .regalo-imagen.polaroid { background: white; padding: 10px 10px 32px; border-radius: 2px; box-shadow: 0 4px 14px #79435944; }
+.musica { background: linear-gradient(145deg,#f5e0e7,#d9a9bc); border:1px solid #c5a164; border-radius:18px; padding:18px; margin:18px 0; color:#794359; }
+.musica .disco { display:grid; place-items:center; width:100%; aspect-ratio:1.5; border-radius:12px; background:radial-gradient(circle,#f8e6d9,#b77c95); font-size:64px; }
+.musica strong { display:block; font-size:24px; margin-top:14px; }
+.musica small { display:block; margin:6px 0 14px; }
+.musica a { display:inline-block; background:#89465f; color:white; border-radius:30px; padding:12px 20px; text-decoration:none; }
 </style>
 </head>
 <body>
@@ -351,6 +356,7 @@ dialog p {
   <a id="enlace" class="regalo-link"
     target="_blank" rel="noopener noreferrer"
     hidden>Ver sorpresa ♡</a>
+  <div id="musica" class="musica" hidden><div class="disco" aria-hidden="true">♫ ♡</div><strong>Te Amo</strong><small>Piso 21 · Paulo Londra</small><a id="musica-link" target="_blank" rel="noopener noreferrer">▶ Escuchar en Spotify</a></div>
   <div class="decoracion"
     style="margin:20px">✧ ♡ ✧</div>
   <button class="cerrar" id="cerrar">
@@ -363,6 +369,11 @@ dialog p {
 // REGALOS: iremos completando esta sección.
 
 const regalos = {
+  3: {
+  "titulo": "La primera canción que te dediqué ♡",
+  "mensaje": "¿Te acordás de esta canción, enanita?\n\nFue la primera canción que te dediqué. Siempre fui medio tonto para expresar lo que sentía, pero me moría de ganas de decirte que te amaba.\n\nLo más lindo es que, después de tantos años, cada vez que escucho esta canción sigo pensando en vos.\n\nMe hace acordar a ese Santiago que estaba completamente enamorado de vos y que no sabía cómo decírtelo.\n\nHoy sigo siendo ese mismo tonto enamorado, pero con la suerte de poder decirte que te amo todos los días.\n\nTe volvería a dedicar esta canción mil veces.\n\nTe amo, mi enanita. ♡",
+  "enlace": "https://open.spotify.com/search/Te%20Amo%20Piso%2021%20Paulo%20Londra"
+},
   2: {
   "titulo": "Antes de que existiera un nosotros ♡",
   "mensaje": "17 de junio de 2018 — 02:35 hs.\n\n¿Te acordás de esta foto, enanita?\n\nNuestra primera foto juntos, que encima te saqué sin que quisieras.\n\nEn ese momento todavía no éramos novios. Como bien sabés, nunca fui muy bueno seduciendo, pero hacía lo que podía para acercarme a vos. Y sacarnos una foto fue una de las tantas cosas que se me ocurrieron.\n\nQuién diría que esa foto terminaría siendo la primera de tantas que tenemos juntos.\n\nMe da mucha ternura mirar esta foto y pensar en todo lo que vivimos desde entonces. Éramos dos nenes que todavía no tenían idea de todo lo que les esperaba.\n\nHoy, más de ocho años después, puedo decir que valió la pena cada uno de mis intentos por acercarme a vos.\n\nSi pudiera volver a esa noche, volvería a intentar conquistarte, seguramente con la misma poca habilidad de siempre. JAJAJA.\n\nTe amo, mi enanita. ♡",
@@ -476,6 +487,7 @@ function abrir(n) {
   const foto = document.getElementById('foto');
   const enlace = document.getElementById('enlace');
 
+  document.getElementById('musica').hidden = true;
   foto.hidden = true;
   foto.classList.toggle('polaroid', n === 2);
   foto.onerror = () => { foto.hidden = true; };
@@ -498,7 +510,10 @@ function abrir(n) {
       foto.hidden = false;
     }
 
-    if (regalo.enlace) {
+    if (n === 3 && regalo.enlace) {
+      document.getElementById('musica-link').href = regalo.enlace;
+      document.getElementById('musica').hidden = false;
+    } else if (regalo.enlace) {
       enlace.href = regalo.enlace;
       enlace.textContent = n === 2 ? '♫ Escuchar Wanda Nara ♡' : 'Ver sorpresa ♡';
       enlace.hidden = false;
