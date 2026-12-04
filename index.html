@@ -272,6 +272,24 @@ dialog p {
 .musica strong { display:block; font-size:24px; margin-top:14px; }
 .musica small { display:block; margin:6px 0 14px; }
 .musica a { display:inline-block; background:#89465f; color:white; border-radius:30px; padding:12px 20px; text-decoration:none; }
+
+#quizDia4[hidden], #quizDia4 [hidden] { display: none !important; }
+#quizDia4 { margin: 0 auto; max-width: 430px; }
+#quizDia4 .bar { display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0 18px; }
+#quizDia4 .bar i { height:4px;background:#ead2dc;border-radius:5px; }
+#quizDia4 .bar i.on { background:#a75e7b; }
+#quizDia4 .progress { font-size:13px;letter-spacing:.1em;text-align:center;color:#713a51;margin:0 0 12px; }
+#quizDia4 h2 { font-size:23px;line-height:1.2;margin:0 0 15px; }
+#quizDia4 .options { display:grid;gap:9px; }
+#quizDia4 button { cursor:pointer;font:inherit;border-radius:11px;min-height:45px;padding:9px 13px; }
+#quizDia4 .options button { background:#fffaf7;border:1px solid #d4aab9;color:#653349;text-align:left; }
+#quizDia4 .options b { display:inline-block;margin-right:10px;color:#89465f; }
+#quizDia4 .options button[aria-pressed=true] { background:#f5dce7;border-color:#884961;box-shadow:inset 0 0 0 1px #884961; }
+#quizDia4 button:focus-visible { outline:3px solid #89465f;outline-offset:3px; }
+#quizDia4 .action { background:#89465f;color:white;border:1px solid #89465f;width:100%;margin:15px 0 0; }
+#quizDia4 .action:disabled { opacity:.52;cursor:default; }
+#quizDia4 .result { text-align:center;font-size:17px; }
+#quizDia4 .icon { font-size:29px;margin:6px 0; }
 </style>
 </head>
 <body>
@@ -351,6 +369,7 @@ dialog p {
   </div>
   <h2 id="titulo"></h2>
   <p id="mensaje"></p>
+  <div id="quizDia4" hidden><div id="bar" class="bar" aria-hidden="true"></div><section id="panel"><p class="progress" id="progress"></p><h2 id="question" tabindex="-1"></h2><div id="options" class="options"></div><button id="next" class="action" disabled>Siguiente</button></section><section id="end" hidden><div class="icon" aria-hidden="true">♡</div><h2 id="finish" tabindex="-1">¡Te ganaste una salida al Showcenter!</h2><p class="progress" id="score"></p><p class="result" id="letter"></p><button class="action" id="again">Volver a jugar</button></section></div>
   <img id="foto" class="regalo-imagen"
     alt="Nuestro recuerdo" hidden>
   <a id="enlace" class="regalo-link"
@@ -369,6 +388,7 @@ dialog p {
 // REGALOS: iremos completando esta sección.
 
 const regalos = {
+  4: { titulo: '¿Cuánto te acordás de nosotros?', mensaje: "Enanita, hoy te toca rendir. Son cuatro preguntas y no vale pedirle ayuda a Chimuelo ni a Olivia.", quiz: true },
   3: {
   "titulo": "La primera canción que te dediqué ♡",
   "mensaje": "¿Te acordás de esta canción, enanita?\n\nFue la primera canción que te dediqué. Siempre fui medio tonto para expresar lo que sentía, pero me moría de ganas de decirte que te amaba.\n\nLo más lindo es que, después de tantos años, cada vez que escucho esta canción sigo pensando en vos.\n\nMe hace acordar a ese Santiago que estaba completamente enamorado de vos y que no sabía cómo decírtelo.\n\nHoy sigo siendo ese mismo tonto enamorado, pero con la suerte de poder decirte que te amo todos los días.\n\nTe volvería a dedicar esta canción mil veces.\n\nTe amo, mi enanita. ♡",
@@ -480,6 +500,61 @@ function dibujar() {
       : disponibles + ' de 25 sorpresas disponibles';
 }
 
+function iniciarQuizDia4() {
+  const raiz = document.getElementById('quizDia4');
+  const quiz = [["¿Dónde fue nuestra primera cita?",["Abasto","Dot","Plaza La Monitor"],0],["¿De qué color era el buzo que usé en nuestra primera cita?",["Amarillo","Azul","Rojo","Negro"],2],["¿Cómo me gustaría que se llame nuestra hija en un futuro?",["Firma","Aurora","Silvia"],1],["¿Cuántas Navidades pasamos juntos hasta ahora?",["7","8","6"],0]];
+  const final = "Acertaras todas o ninguna, el premio es el mismo: una salida al Showcenter, vos y yo. Vos elegís el día y yo me encargo del plan. Te amo, mi enanita. ♡";
+  let step = 0, pick = null, score = 0;
+  const el = id => raiz.querySelector('#' + id);
+  function render(focus) {
+    const done = step === quiz.length;
+    el('panel').hidden = done;
+    el('end').hidden = !done;
+    el('bar').innerHTML = quiz.map((_, i) => '<i class="' + (i <= step ? 'on' : '') + '"></i>').join('');
+    if (done) {
+      el('score').textContent = score + ' de ' + quiz.length;
+      el('letter').textContent = final;
+      el('finish').focus();
+      return;
+    }
+    const [question, options] = quiz[step];
+    el('progress').textContent = 'PREGUNTA ' + (step + 1) + ' DE ' + quiz.length;
+    el('question').textContent = question;
+    el('options').replaceChildren();
+    options.forEach((option, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-pressed', 'false');
+      const label = document.createElement('b');
+      label.textContent = String.fromCharCode(65 + i);
+      button.append(label, document.createTextNode(option));
+      button.onclick = () => {
+        pick = i;
+        for (const opt of el('options').children) opt.setAttribute('aria-pressed', String(opt === button));
+        el('next').disabled = false;
+      };
+      el('options').append(button);
+    });
+    el('next').disabled = true;
+    el('next').textContent = step === quiz.length - 1 ? 'Ver mi sorpresa ♡' : 'Siguiente';
+    if (focus) el('question').focus();
+  }
+  el('next').onclick = () => {
+    if (pick === null) return;
+    score += Number(pick === quiz[step][2]);
+    step++;
+    pick = null;
+    render(true);
+  };
+  el('again').onclick = () => {
+    step = 0;
+    pick = null;
+    score = 0;
+    render(true);
+  };
+  render(false);
+}
+
 function abrir(n) {
   const hoy = diaActual();
   const regalo = regalos[n];
@@ -488,6 +563,7 @@ function abrir(n) {
   const enlace = document.getElementById('enlace');
 
   document.getElementById('musica').hidden = true;
+  document.getElementById('quizDia4').hidden = true;
   foto.hidden = true;
   foto.classList.toggle('polaroid', n === 2);
   foto.onerror = () => { foto.hidden = true; };
@@ -504,6 +580,12 @@ function abrir(n) {
 
     document.getElementById('mensaje').textContent =
       regalo.mensaje;
+
+    if (regalo.quiz) {
+      document.getElementById('icono').textContent = '🎮';
+      document.getElementById('quizDia4').hidden = false;
+      iniciarQuizDia4();
+    }
 
     if (regalo.foto) {
       foto.src = regalo.foto;
