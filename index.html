@@ -376,6 +376,8 @@ dialog p {
     target="_blank" rel="noopener noreferrer"
     hidden>Ver sorpresa ♡</a>
   <div id="musica" class="musica" hidden><div class="disco" aria-hidden="true">♫ ♡</div><strong>Te Amo</strong><small>Piso 21 · Paulo Londra</small><a id="musica-link" target="_blank" rel="noopener noreferrer">▶ Escuchar en Spotify</a></div>
+  <button class="cerrar" id="encontre" hidden>¡Encontré mi regalo!</button>
+  <p id="recompensa" hidden>Misión cumplida. Ahora vení a darme un besito, que esa es mi recompensa. ❤️</p>
   <div class="decoracion"
     style="margin:20px">✧ ♡ ✧</div>
   <button class="cerrar" id="cerrar">
@@ -388,6 +390,7 @@ dialog p {
 // REGALOS: iremos completando esta sección.
 
 const regalos = {
+  5: {"titulo":"Tu primer tesoro 🎁","mensaje":"Hola, mi enanita hermosa. ❤️\n\nHoy vamos a hacer algo un poquito diferente. Por primera vez, tu regalo no está dentro de esta página, así que vas a tener que levantarte e ir a buscarlo.\n\nNo te emociones demasiado, que es una boludez JAJAJA. Pero quería sorprenderte con un pequeño detalle y hacer que este calendario también tenga regalitos de verdad (este no va a ser el unico).\n\nTu misión de hoy:\n\nBuscá mi bolso negro. En algún lugar de su interior hay algo esperándote.\n\nTe dejo una fotito como pista.\n\nEspero que te guste, mi amor. No importa lo chiquito que sea el regalo, lo lindo para mí es tener una excusa más para mimarte.\n\nTe amo muchísimo ❤️","foto":"dia-5.jpg"},
   4: { titulo: '¿Cuánto te acordás de nosotros?', mensaje: "Enanita, hoy te toca rendir. Son cuatro preguntas y no vale pedirle ayuda a Chimuelo ni a Olivia.", quiz: true },
   3: {
   "titulo": "La primera canción que te dediqué ♡",
@@ -564,6 +567,8 @@ function abrir(n) {
 
   document.getElementById('musica').hidden = true;
   document.getElementById('quizDia4').hidden = true;
+  document.getElementById('encontre').hidden = !(disponible && n === 5);
+  document.getElementById('recompensa').hidden = true;
   foto.hidden = true;
   foto.classList.toggle('polaroid', n === 2);
   foto.onerror = () => { foto.hidden = true; };
@@ -621,6 +626,8 @@ document.getElementById('mensaje').textContent =
 
   document.getElementById('carta').showModal();
 }
+
+document.getElementById('encontre').onclick = () => { document.getElementById('recompensa').hidden = false; };
 
 document.getElementById('cerrar').onclick = () => {
   document.getElementById('carta').close();
