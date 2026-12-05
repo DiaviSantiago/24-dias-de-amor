@@ -290,7 +290,7 @@ dialog p {
 #quizDia4 .action:disabled { opacity:.52;cursor:default; }
 #quizDia4 .result { text-align:center;font-size:17px; }
 #quizDia4 .icon { font-size:29px;margin:6px 0; }
-</style>
+#razones6 .sobres {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} #razones6 button {font:inherit;color:#89465f;background:#e5becd;border:1px solid #c5a164;border-radius:12px;padding:12px;min-height:140px;cursor:pointer;overflow-wrap:anywhere} #razones6 button.abierto {background:#fff7f2;animation:aparecer .35s ease-out} #razones6 button strong {display:block;margin:8px 0} #razones6 button small {display:block;line-height:1.5} #razones6 progress {width:100%;accent-color:#a66c84} #razones6 .final6 {background:#f5e0e7;border-radius:12px;padding:12px;margin-top:15px} #razones6 .sobre {width:85px;max-width:100%;display:block;margin:auto} </style>
 </head>
 <body>
 
@@ -370,6 +370,7 @@ dialog p {
   <h2 id="titulo"></h2>
   <p id="mensaje"></p>
   <div id="quizDia4" hidden><div id="bar" class="bar" aria-hidden="true"></div><section id="panel"><p class="progress" id="progress"></p><h2 id="question" tabindex="-1"></h2><div id="options" class="options"></div><button id="next" class="action" disabled>Siguiente</button></section><section id="end" hidden><div class="icon" aria-hidden="true">♡</div><h2 id="finish" tabindex="-1">¡Te ganaste una salida al Showcenter!</h2><p class="progress" id="score"></p><p class="result" id="letter"></p><button class="action" id="again">Volver a jugar</button></section></div>
+  <section id="razones6" hidden></section>
   <img id="foto" class="regalo-imagen"
     alt="Nuestro recuerdo" hidden>
   <a id="enlace" class="regalo-link"
@@ -390,6 +391,7 @@ dialog p {
 // REGALOS: iremos completando esta sección.
 
 const regalos = {
+  6: {"titulo":"6 razones por las que te amo","mensaje":"Hoy es 6 de diciembre y, aunque tengo miles de razones por las que te amo, hoy te quiero contar seis.","razones":[["Por lo mucho que te admiro","Te admiro muchísimo, mi amor. Por la mujer que sos, por tu esfuerzo y por lo mucho que me inspirás todos los días a ser una mejor persona."],["Por estar conmigo a pesar de la adversidad","Porque no siempre nos tocaron momentos fáciles, pero aun así seguiste a mi lado. Gracias por acompañarme incluso en mis peores momentos."],["Por soportar mis ocurrencias","Porque sé que a veces soy bastante boludo JAJAJA. Gracias por soportar mis ocurrencias, mis locuras y todas las cosas que se me pasan por la cabeza."],["Por la forma en que me cuidás","Por estar pendiente de mí, por preocuparte y por esos pequeños gestos con los que me demostrás todos los días cuánto me amás."],["Por ser la mujer más hermosa del universo","No me voy a cansar nunca de decirte lo hermosa que sos. Después de tantos años, te sigo mirando con los mismos ojos de enamorado que cuando éramos chiquitos."],["Por amarme con o sin dinero","Porque me amás desde que éramos dos nenes, cuando no tenía prácticamente nada para ofrecerte más que mi amor. Gracias por elegirme independientemente de lo que tenga. Espero algún día poder darte todo lo que te merecés."]]},
   5: {"titulo":"Tu primer tesoro 🎁","mensaje":"Hola, mi enanita hermosa. ❤️\n\nHoy vamos a hacer algo un poquito diferente. Por primera vez, tu regalo no está dentro de esta página, así que vas a tener que levantarte e ir a buscarlo.\n\nNo te emociones demasiado, que es una boludez JAJAJA. Pero quería sorprenderte con un pequeño detalle y hacer que este calendario también tenga regalitos de verdad (este no va a ser el unico).\n\nTu misión de hoy:\n\nBuscá mi bolso negro. En algún lugar de su interior hay algo esperándote.\n\nTe dejo una fotito como pista.\n\nEspero que te guste, mi amor. No importa lo chiquito que sea el regalo, lo lindo para mí es tener una excusa más para mimarte.\n\nTe amo muchísimo ❤️","foto":"dia-5.jpg"},
   4: { titulo: '¿Cuánto te acordás de nosotros?', mensaje: "Enanita, hoy te toca rendir. Son cuatro preguntas y no vale pedirle ayuda a Chimuelo ni a Olivia.", quiz: true },
   3: {
@@ -558,7 +560,18 @@ function iniciarQuizDia4() {
   render(false);
 }
 
+function mostrarRazones6(razones) {
+ const root=document.getElementById('razones6');root.hidden=false;root.replaceChildren();
+ const grid=document.createElement('div');grid.className='sobres';root.append(grid);
+ const count=document.createElement('p');const progress=document.createElement('progress');progress.max=6;progress.value=0;
+ const final=document.createElement('div');final.className='final6';final.hidden=true;
+ final.innerHTML='<h2>Por vos, siempre. ♡</h2><p>Podría pasarme toda la vida escribiendo razones por las que te amo y seguramente me seguirían faltando.</p><p>Gracias por estos ocho años y por seguir eligiéndome desde que éramos dos nenes.</p><p>Te amo muchísimo, mi enanita hermosa. ❤️</p>';
+ const reset=document.createElement('button');reset.textContent='Volver a abrir los sobres';reset.style.minHeight='0';reset.onclick=()=>mostrarRazones6(razones);final.append(reset);
+ let opened=0;count.textContent='0 de 6 razones descubiertas';
+ razones.forEach(([title,body],i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<svg class="sobre" viewBox="0 0 100 78" aria-hidden="true"><rect x="3" y="5" width="94" height="62" rx="5" fill="#fff0e8" stroke="#b78e65"/><path d="M4 65L50 30L96 65M4 7L50 43L96 7" fill="#f7e1e6" stroke="#b78e65"/><circle cx="50" cy="40" r="12" fill="#ad7189"/><path d="M50 46C29 33 47 29 50 36C53 29 71 33 50 46" fill="#fff4e8"/></svg><strong>Razón '+(i+1)+'</strong><small>Abrime ♡</small>';b.onclick=()=>{if(b.classList.contains('abierto'))return;b.classList.add('abierto');b.replaceChildren();const label=document.createElement('small');label.textContent='RAZÓN '+(i+1);const t=document.createElement('strong');t.textContent=title;const p=document.createElement('small');p.textContent=body;b.append(label,t,p);opened++;count.textContent=opened+' de 6 razones descubiertas';progress.value=opened;final.hidden=opened!==6;};grid.append(b);});root.append(count,progress,final);
+}
 function abrir(n) {
+ document.getElementById('razones6').hidden=true;
   const hoy = diaActual();
   const regalo = regalos[n];
   const disponible = n <= hoy && regalo;
@@ -586,6 +599,7 @@ function abrir(n) {
     document.getElementById('mensaje').textContent =
       regalo.mensaje;
 
+    if (regalo.razones) mostrarRazones6(regalo.razones);
     if (regalo.quiz) {
       document.getElementById('icono').textContent = '🎮';
       document.getElementById('quizDia4').hidden = false;
