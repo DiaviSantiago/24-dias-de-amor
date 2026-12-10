@@ -395,6 +395,7 @@ dialog p {
 // REGALOS: iremos completando esta sección.
 
 const regalos = {
+  10: {titulo:'Florecer con vos',mensaje:'',floreria:true},
   9: {titulo:'Expediente N.º 009/2026',mensaje:'',expediente:true},
   8: {titulo:'La medida de mi tiempo',mensaje:'',borges:true},
   7: {"titulo":"Cuando mis palabras no alcanzan","mensaje":"¿Te acordás de nuestra primera cita? Ese día te dije que te amaba. Esas palabras me brotaron desde lo más profundo de mi corazón. Si bien rezaba que no me hayas escuchado, también otra parte mía quería que supieras lo que siento por vos.\n\nPasaron más de ocho años y sigo sintiendo que me brota el amor por vos. Me sigue pasando cuando te miro, cuando te abrazo y cuando te beso.\n\nPor eso elegí este poema. Porque aquella llama que se encendió cuando éramos chicos nunca se apagó. Al contrario, cada día arde un poquito más.","poema":"Podrá nublarse el sol eternamente;\nPodrá secarse en un instante el mar;\nPodrá romperse el eje de la tierra\nComo un débil cristal.\n\n¡Todo sucederá! Podrá la muerte\nCubrirme con su fúnebre crespón;\nPero jamás en mí podrá apagarse\nLa llama de tu amor."},
@@ -604,10 +605,10 @@ function abrir(n) {
   document.getElementById('icono').textContent =
     disponible ? '💌' : '🎀';
 
-  if (disponible && regalo.expediente) {
+  if (disponible && (regalo.expediente || regalo.floreria)) {
     abiertos.add(n);
     try { localStorage.setItem(clave, JSON.stringify([...abiertos])); } catch(e) {}
-    window.location.href = 'dia-9.html';
+    window.location.href = regalo.floreria ? 'dia-10.html' : 'dia-9.html';
     return;
   }
   if (disponible) {
