@@ -395,6 +395,7 @@ dialog p {
 // REGALOS: iremos completando esta sección.
 
 const regalos = {
+  12: {titulo:'Dispensación anticipada',mensaje:'',anticipada:true},
   11: {titulo:'Farmacia del Amor',mensaje:'',farmacia:true},
   10: {titulo:'Florecer con vos',mensaje:'',floreria:true},
   9: {titulo:'Expediente N.º 009/2026',mensaje:'',expediente:true},
@@ -483,13 +484,13 @@ function dibujar() {
     puerta.setAttribute('aria-label', 'Regalo del día ' + n);
 
     if (n === 25) puerta.classList.add('especial');
-    if (n <= hoy && regalos[n]) {
+    if ((n <= hoy || (n === 12 && hoy === 11)) && regalos[n]) {
       puerta.classList.add('disponible');
     }
 
     let estado = '🔒 Bloqueado';
-    if (n <= hoy && regalos[n]) {
-      estado = abiertos.has(n) ? '♡ Abierto' : 'Abrir regalo';
+    if ((n <= hoy || (n === 12 && hoy === 11)) && regalos[n]) {
+      estado = abiertos.has(n) ? '♡ Abierto' : (n === 12 && hoy === 11 ? '♡ Acceso anticipado' : 'Abrir regalo');
     } else if (n <= hoy) {
       estado = 'Muy pronto ♡';
     }
@@ -506,7 +507,7 @@ function dibujar() {
   }
 
   const disponibles = Object.keys(regalos)
-    .filter(n => Number(n) <= hoy).length;
+    .filter(n => Number(n) <= hoy || (Number(n) === 12 && hoy === 11)).length;
 
   document.getElementById('progreso').textContent =
     hoy === 0
@@ -588,7 +589,7 @@ function abrir(n) {
  document.getElementById('razones6').hidden=true;
   const hoy = diaActual();
   const regalo = regalos[n];
-  const disponible = n <= hoy && regalo;
+  const disponible = (n <= hoy || (n === 12 && hoy === 11)) && regalo;
   const foto = document.getElementById('foto');
   const enlace = document.getElementById('enlace');
 
@@ -606,10 +607,10 @@ function abrir(n) {
   document.getElementById('icono').textContent =
     disponible ? '💌' : '🎀';
 
-  if (disponible && (regalo.expediente || regalo.floreria || regalo.farmacia)) {
+  if (disponible && (regalo.expediente || regalo.floreria || regalo.farmacia || regalo.anticipada)) {
     abiertos.add(n);
     try { localStorage.setItem(clave, JSON.stringify([...abiertos])); } catch(e) {}
-    window.location.href = regalo.farmacia ? 'dia-11.html' : regalo.floreria ? 'dia-10.html' : 'dia-9.html';
+    window.location.href = regalo.anticipada ? 'dia-12.html' : regalo.farmacia ? 'dia-11.html' : regalo.floreria ? 'dia-10.html' : 'dia-9.html';
     return;
   }
   if (disponible) {
