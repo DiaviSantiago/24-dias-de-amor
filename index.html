@@ -395,6 +395,7 @@ dialog p {
 // REGALOS: iremos completando esta sección.
 
 const regalos = {
+  11: {titulo:'Farmacia del Amor',mensaje:'',farmacia:true},
   10: {titulo:'Florecer con vos',mensaje:'',floreria:true},
   9: {titulo:'Expediente N.º 009/2026',mensaje:'',expediente:true},
   8: {titulo:'La medida de mi tiempo',mensaje:'',borges:true},
@@ -605,10 +606,10 @@ function abrir(n) {
   document.getElementById('icono').textContent =
     disponible ? '💌' : '🎀';
 
-  if (disponible && (regalo.expediente || regalo.floreria)) {
+  if (disponible && (regalo.expediente || regalo.floreria || regalo.farmacia)) {
     abiertos.add(n);
     try { localStorage.setItem(clave, JSON.stringify([...abiertos])); } catch(e) {}
-    window.location.href = regalo.floreria ? 'dia-10.html' : 'dia-9.html';
+    window.location.href = regalo.farmacia ? 'dia-11.html' : regalo.floreria ? 'dia-10.html' : 'dia-9.html';
     return;
   }
   if (disponible) {
