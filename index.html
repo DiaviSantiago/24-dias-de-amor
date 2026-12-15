@@ -395,6 +395,7 @@ dialog p {
 // REGALOS: iremos completando esta sección.
 
 const regalos = {
+  15: {titulo:'Un abrazo a la distancia',mensaje:'',abrazo:true},
   14: {titulo:'El museo de nosotros',mensaje:'',museo:true},
   13: {titulo:'Una invitación a Victoria’s Secret',mensaje:'',boutique:true},
   12: {titulo:'Dispensación anticipada',mensaje:'',anticipada:true},
@@ -609,10 +610,10 @@ function abrir(n) {
   document.getElementById('icono').textContent =
     disponible ? '💌' : '🎀';
 
-  if (disponible && (regalo.expediente || regalo.floreria || regalo.farmacia || regalo.anticipada || regalo.boutique || regalo.museo)) {
+  if (disponible && (regalo.expediente || regalo.floreria || regalo.farmacia || regalo.anticipada || regalo.boutique || regalo.museo || regalo.abrazo)) {
     abiertos.add(n);
     try { localStorage.setItem(clave, JSON.stringify([...abiertos])); } catch(e) {}
-    window.location.href = regalo.museo ? 'dia-14.html' : regalo.boutique ? 'dia-13.html' : regalo.anticipada ? 'dia-12.html' : regalo.farmacia ? 'dia-11.html' : regalo.floreria ? 'dia-10.html' : 'dia-9.html';
+    window.location.href = regalo.abrazo ? 'dia-15.html' : regalo.museo ? 'dia-14.html' : regalo.boutique ? 'dia-13.html' : regalo.anticipada ? 'dia-12.html' : regalo.farmacia ? 'dia-11.html' : regalo.floreria ? 'dia-10.html' : 'dia-9.html';
     return;
   }
   if (disponible) {
