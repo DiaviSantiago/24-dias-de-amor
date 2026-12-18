@@ -395,6 +395,7 @@ dialog p {
 // REGALOS: iremos completando esta sección.
 
 const regalos = {
+  18: {titulo:'Le Petit Amour',mensaje:'',restaurante:true},
   17: {titulo:'Nuestro amor entre palabras',mensaje:'',crucigrama:true},
   16: {titulo:'Una cita de película',mensaje:'',cine:true},
   15: {titulo:'Un abrazo a la distancia',mensaje:'',abrazo:true},
@@ -612,10 +613,10 @@ function abrir(n) {
   document.getElementById('icono').textContent =
     disponible ? '💌' : '🎀';
 
-  if (disponible && (regalo.expediente || regalo.floreria || regalo.farmacia || regalo.anticipada || regalo.boutique || regalo.museo || regalo.abrazo || regalo.cine || regalo.crucigrama)) {
+  if (disponible && (regalo.expediente || regalo.floreria || regalo.farmacia || regalo.anticipada || regalo.boutique || regalo.museo || regalo.abrazo || regalo.cine || regalo.crucigrama || regalo.restaurante)) {
     abiertos.add(n);
     try { localStorage.setItem(clave, JSON.stringify([...abiertos])); } catch(e) {}
-    window.location.href = regalo.crucigrama ? 'dia-17.html' : regalo.cine ? 'dia-16.html' : regalo.abrazo ? 'dia-15.html' : regalo.museo ? 'dia-14.html' : regalo.boutique ? 'dia-13.html' : regalo.anticipada ? 'dia-12.html' : regalo.farmacia ? 'dia-11.html' : regalo.floreria ? 'dia-10.html' : 'dia-9.html';
+    window.location.href = regalo.restaurante ? 'dia-18.html' : regalo.crucigrama ? 'dia-17.html' : regalo.cine ? 'dia-16.html' : regalo.abrazo ? 'dia-15.html' : regalo.museo ? 'dia-14.html' : regalo.boutique ? 'dia-13.html' : regalo.anticipada ? 'dia-12.html' : regalo.farmacia ? 'dia-11.html' : regalo.floreria ? 'dia-10.html' : 'dia-9.html';
     return;
   }
   if (disponible) {
