@@ -395,6 +395,7 @@ dialog p {
 // REGALOS: iremos completando esta sección.
 
 const regalos = {
+  22: {titulo:'La aventura de Oli y Chimuelo',mensaje:'',aventuraMascotas:true},
   21: {titulo:'La casa que soñamos',mensaje:'',nuestroHogar:true},
   20: {titulo:'La banda sonora de nuestro amor',mensaje:'',bandaSonora:true},
   19: {titulo:'El universo de nosotros',mensaje:'',planetario:true},
@@ -616,10 +617,10 @@ function abrir(n) {
   document.getElementById('icono').textContent =
     disponible ? '💌' : '🎀';
 
-  if (disponible && (regalo.expediente || regalo.floreria || regalo.farmacia || regalo.anticipada || regalo.boutique || regalo.museo || regalo.abrazo || regalo.cine || regalo.crucigrama || regalo.restaurante || regalo.planetario || regalo.bandaSonora || regalo.nuestroHogar)) {
+  if (disponible && (regalo.expediente || regalo.floreria || regalo.farmacia || regalo.anticipada || regalo.boutique || regalo.museo || regalo.abrazo || regalo.cine || regalo.crucigrama || regalo.restaurante || regalo.planetario || regalo.bandaSonora || regalo.nuestroHogar || regalo.aventuraMascotas)) {
     abiertos.add(n);
     try { localStorage.setItem(clave, JSON.stringify([...abiertos])); } catch(e) {}
-    window.location.href = regalo.nuestroHogar ? 'dia-21.html' : regalo.bandaSonora ? 'dia-20.html' : regalo.planetario ? 'dia-19.html' : regalo.restaurante ? 'dia-18.html' : regalo.crucigrama ? 'dia-17.html' : regalo.cine ? 'dia-16.html' : regalo.abrazo ? 'dia-15.html' : regalo.museo ? 'dia-14.html' : regalo.boutique ? 'dia-13.html' : regalo.anticipada ? 'dia-12.html' : regalo.farmacia ? 'dia-11.html' : regalo.floreria ? 'dia-10.html' : 'dia-9.html';
+    window.location.href = regalo.aventuraMascotas ? 'dia-22.html' : regalo.nuestroHogar ? 'dia-21.html' : regalo.bandaSonora ? 'dia-20.html' : regalo.planetario ? 'dia-19.html' : regalo.restaurante ? 'dia-18.html' : regalo.crucigrama ? 'dia-17.html' : regalo.cine ? 'dia-16.html' : regalo.abrazo ? 'dia-15.html' : regalo.museo ? 'dia-14.html' : regalo.boutique ? 'dia-13.html' : regalo.anticipada ? 'dia-12.html' : regalo.farmacia ? 'dia-11.html' : regalo.floreria ? 'dia-10.html' : 'dia-9.html';
     return;
   }
   if (disponible) {
