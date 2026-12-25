@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eed9de">
+<meta name="color-scheme" content="light">
+<title>Día 25 · Mi regalo más valioso</title>
+<style>
+:root{--ink:#513b43;--muted:#765d65;--rose:#b47c8f;--rose-deep:#8e5469;--gold:#ad8b5e;--paper:#fffaf3;--line:#d9b8c1;--shadow:0 24px 70px #703e5120;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:#f5e9e6;scroll-behavior:smooth}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#fff4e6,transparent 48%),radial-gradient(ellipse at 0% 28%,#e8c5cf88,transparent 44%),radial-gradient(ellipse at 100% 50%,#e4bdcb66,transparent 45%),linear-gradient(150deg,#f7e9e4,#f1dce2 62%,#f8e8e2);overflow-x:hidden}button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #a15f78;outline-offset:5px}[hidden]{display:none!important}
+.page{position:relative;z-index:1;width:min(100%,760px);margin:auto;padding:18px 18px 50px}.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.035em;color:var(--muted)}.nav a{color:inherit;text-decoration:none;border:1px solid #ba94a377;border-radius:100px;padding:10px 13px;background:#fff9f480}.nav a:hover{background:#fffaf5}.nav .date{text-align:right}
+.hero{padding:42px 0 14px;text-align:center;animation:enter 1s ease both}.kicker{display:flex;align-items:center;justify-content:center;gap:12px;font:650 10px/1.6 system-ui,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#946578}.kicker:before,.kicker:after{content:"";height:1px;width:23px;background:#c6a184}.hero h1{font-weight:400;font-size:clamp(48px,10.8vw,83px);line-height:.98;letter-spacing:-.055em;margin:18px 0 18px}.hero h1 em{display:block;font-weight:400;color:var(--rose-deep)}.hero p{max-width:450px;margin:auto;font-size:16px;line-height:1.65;color:var(--muted)}.ornament{color:var(--gold);font-size:17px;letter-spacing:.25em;text-align:center;margin:24px 0 0}
+.envelope-panel{position:relative;margin:38px auto 0;max-width:530px;text-align:center}.envelope{display:block;position:relative;isolation:isolate;width:100%;aspect-ratio:1.53/1;perspective:1000px;border:0;padding:0;background:transparent;filter:drop-shadow(0 18px 22px #75455632);transition:transform .4s ease}.envelope:not(.opened):hover{transform:translateY(-3px)}.env-base{position:absolute;inset:0;background:linear-gradient(145deg,#d6a3af,#b97b90);border:1px solid #a86d82;border-radius:12px;box-shadow:inset 0 1px 3px #ffe6eb}.env-inside{position:absolute;inset:2% 2% 4%;border-radius:9px;background:linear-gradient(155deg,#b0788d,#9c6175)}.env-note{position:absolute;z-index:2;inset:7% 7% 9%;background:linear-gradient(155deg,#fffcf6,#f8e8de);border:1px solid #dfc5ad;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 5px 15px #6f3e4922;transition:transform .95s .22s cubic-bezier(.2,.8,.17,1);color:var(--rose-deep)}.env-note i{font-size:clamp(21px,6vw,32px);font-weight:400}.env-note small{font:600 10px system-ui,sans-serif;letter-spacing:.2em;color:#967963}.fold-left,.fold-right,.fold-bottom{position:absolute;inset:0;z-index:3;border-radius:11px;pointer-events:none}.fold-left{clip-path:polygon(0 0,59% 57%,0 100%);background:linear-gradient(115deg,#d8a7b5,#bd8497)}.fold-right{clip-path:polygon(100% 0,41% 57%,100% 100%);background:linear-gradient(245deg,#d4a0af,#bd8497)}.fold-bottom{clip-path:polygon(0 100%,50% 34%,100% 100%);background:linear-gradient(180deg,#d2a0ae,#c693a3 95%)}.flap{position:absolute;z-index:5;inset:0;clip-path:polygon(0 0,100% 0,50% 65%);border-radius:12px;background:linear-gradient(165deg,#e4b9c4,#cf99ae 68%,#ba7d94);transform-origin:center top;transition:transform .83s cubic-bezier(.25,.8,.2,1),z-index .1s .44s;filter:drop-shadow(0 1px 1px #854f66)}.flap-lining{position:absolute;inset:2% 2% 4%;clip-path:polygon(0 0,100% 0,50% 65%);border-top:1px solid #ffe6eb90;background:linear-gradient(175deg,#ffe3e240,transparent)}.seal{position:absolute;z-index:6;top:51%;left:50%;width:clamp(55px,15vw,79px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(-7deg);border-radius:48% 52% 51% 49%;background:radial-gradient(circle at 35% 26%,#bc8297,#9e5972 68%,#84465f);box-shadow:0 4px 9px #77465b50,inset 0 0 0 3px #c795aa,inset 0 0 0 6px #ae6e89;display:grid;place-items:center;transition:opacity .35s,transform .5s;color:#f5d5dd}.seal span{font:italic 24px/1 Georgia,serif;letter-spacing:-.08em;text-shadow:0 1px 1px #86475e}.seal::after{content:"♡";position:absolute;font-size:11px;bottom:12%}.to{position:absolute;z-index:4;left:0;right:0;bottom:7%;text-align:center;color:#7d4e61;font:italic 17px Georgia,serif;pointer-events:none}.opened .seal{opacity:0;transform:translate(-50%,-45%) scale(1.22)}.opened .flap{transform:rotateX(180deg);z-index:1}.opened .env-note{transform:translateY(-53%) rotate(-2deg)}
+.open-btn,.gift-btn,.restart{border:1px solid #9f637a;background:linear-gradient(135deg,#a9637d,#8e5068);color:#fff8f3;border-radius:100px;padding:15px 23px;min-height:53px;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 9px 25px #9d58733a;transition:transform .2s,box-shadow .2s}.open-btn:hover,.gift-btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px #9d58734d}.open-btn{margin:25px auto 5px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:205px}.hint{font:12px/1.5 system-ui,sans-serif;color:var(--muted);margin:8px 0 15px}.envelope-panel.is-open .open-btn,.envelope-panel.is-open .hint{visibility:hidden}.envelope-panel.is-open .envelope{pointer-events:none}
+.letter{position:relative;margin:60px auto 0;background:linear-gradient(150deg,#fffdf7,#fff8f0 85%,#fdf2eb);border:1px solid #e2c5c0;border-radius:4px;padding:clamp(25px,6vw,55px);box-shadow:var(--shadow);animation:paperIn .9s ease both;scroll-margin-top:20px}.letter::before{content:"";position:absolute;inset:7px;border:1px solid #e8d0c6;pointer-events:none}.letter .ornament{margin:0 0 18px;font-size:20px}.letter-header{text-align:center;margin:0 0 35px}.letter-header .date{font:600 10px/1.4 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#96755d}.letter-header h2{font:400 clamp(32px,7.7vw,46px)/1.08 Georgia,serif;letter-spacing:-.045em;color:var(--rose-deep);margin:12px 0 0}.body p{font-size:clamp(17px,4.5vw,20px);line-height:1.78;margin:0 0 1.2em;overflow-wrap:break-word}.body .salute{font-size:clamp(24px,6vw,30px);font-style:italic;color:#986378;line-height:1.3;margin-bottom:1em}.body .first::first-letter{font-size:2.6em;line-height:.88;float:left;color:#a16b80;margin:3px 8px 0 0}.body .emphasis{margin:1.65em -4px;padding:19px 10px;border-top:1px solid #e2c7cc;border-bottom:1px solid #e2c7cc;text-align:center;font-style:italic;font-size:clamp(23px,6vw,31px);line-height:1.32;color:#8c586c}.body .closing{margin:32px 0 2px;text-align:right;color:var(--rose-deep);font-size:clamp(22px,5.6vw,30px);font-style:italic}.signature-date{text-align:right;color:#9e826e;font:600 10px/1.6 system-ui,sans-serif;letter-spacing:.1em;margin:8px 0 0}.letter .end-mark{text-align:center;font-size:18px;color:#bb8b9d;margin-top:29px}
+.gift-section{margin:35px auto 0;max-width:530px;text-align:center;background:#fff8f3af;border:1px solid #d4afb9;border-radius:24px;padding:30px 20px 28px;position:relative;overflow:hidden;box-shadow:0 12px 36px #a86d8320;animation:enter .85s both;scroll-margin-top:15px}.gift-section h2{font-weight:400;font-size:clamp(32px,8vw,45px);letter-spacing:-.045em;margin:0 0 12px;color:#875167}.gift-section p{font-size:17px;line-height:1.6;max-width:340px;margin:0 auto 21px;color:var(--muted)}
+.present{display:grid;place-items:center;position:relative;width:154px;height:148px;margin:19px auto 27px;isolation:isolate}.present-glow{position:absolute;inset:-20px;background:radial-gradient(ellipse,#f7dba49c,transparent 65%);opacity:.5;animation:glow 2.8s ease-in-out infinite}.box-body{position:absolute;width:132px;height:91px;bottom:5px;border-radius:5px;background:linear-gradient(135deg,#d8afba,#b97c91);box-shadow:0 9px 16px #86465f32,inset 0 0 0 1px #be8b9e}.box-body:after,.box-lid:after{content:"";position:absolute;left:43%;top:0;bottom:0;width:15%;background:linear-gradient(90deg,#af8c60,#e8cd9f,#bd986a)}.box-lid{position:absolute;bottom:86px;width:145px;height:26px;border-radius:5px;background:linear-gradient(145deg,#f0cbd4,#cb91a6);box-shadow:0 4px 6px #79415633;transition:transform .8s cubic-bezier(.2,.85,.18,1);z-index:3}.bow{position:absolute;left:50%;bottom:24px;width:18px;height:15px;background:#d2ae7a;border-radius:45%;transform:translateX(-50%);box-shadow:inset 0 -2px 4px #9c754c}.bow:before,.bow:after{content:"";position:absolute;bottom:2px;width:45px;height:24px;border:7px solid #d8b583;box-shadow:inset 0 0 2px #a78357;border-radius:65% 38% 48% 48%}.bow:before{right:13px;transform:rotate(20deg)}.bow:after{left:13px;transform:rotate(-20deg)}.gift-section.revealed .box-lid{transform:translate(-37px,-44px) rotate(-16deg)}.gift-section.revealed .present-glow{opacity:1;transform:scale(1.5)}.gift-btn{margin-bottom:3px}.gift-message{position:relative;z-index:1;margin:18px auto 0;animation:enter .8s both}.gift-message .heart{color:var(--rose);font-size:32px;margin-bottom:10px}.gift-message h3{font-weight:400;font-style:italic;color:var(--rose-deep);font-size:29px;margin:8px 0}.gift-message p{margin:10px auto;font-size:17px}.gift-message .love{font:italic 25px/1.35 Georgia,serif;color:var(--rose-deep);margin:20px auto 2px}
+footer{margin:38px auto 0;text-align:center;font:12px/1.8 system-ui,sans-serif;color:var(--muted)}footer .foot-heart{font:27px Georgia,serif;color:#ac758b;margin:0 0 6px}.restart{background:transparent;color:var(--rose-deep);border-color:#c397a7;box-shadow:none;padding:10px 17px;min-height:40px;font-size:12px;margin:16px auto 0}.particles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.particle{position:absolute;top:-15px;font:17px Georgia,serif;color:#bd9d85aa;animation:fall linear infinite;opacity:0}.burst-layer{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}.burst{position:absolute;font-size:18px;color:#b26c86;animation:burst 1.8s ease-out forwards}
+@keyframes enter{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}@keyframes paperIn{from{opacity:0;transform:translateY(25px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes glow{50%{opacity:.95;transform:scale(1.12)}}@keyframes fall{0%{opacity:0;transform:translate3d(0,-10px,0) rotate(0deg)}12%{opacity:.65}90%{opacity:.7}100%{opacity:0;transform:translate3d(var(--drift),105vh,0) rotate(125deg)}}@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(.7)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.9)}}
+@media(min-width:600px){.page{padding:28px 30px 70px}.hero{padding-top:48px}.envelope-panel{margin-top:44px}.letter{margin-top:75px}.body p{font-size:20px}}
+@media(max-width:360px){.page{padding-inline:12px}.nav a{padding:9px 10px}.hero{padding-top:30px}.letter{padding:24px 19px}.seal span{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.particles{display:none}}
+</style>
+</head>
+<body>
+<div class="particles" id="particles" aria-hidden="true"></div>
+<main class="page">
+<nav class="nav"><a href="https://diavisantiago.github.io/24-dias-de-amor/">‹ Calendario</a><span class="date">25 de diciembre de 2026</span></nav>
+<header class="hero">
+  <div class="kicker">Último día · Navidad</div>
+  <h1>Mi regalo <em>más valioso</em></h1>
+  <p>Después de 25 días, todavía me queda algo que quiero decirte, mi amor.</p>
+  <div class="ornament" aria-hidden="true">✧ ♡ ✧</div>
+</header>
+<section class="envelope-panel" id="envelopePanel" aria-label="Tu carta de Navidad">
+  <button class="envelope" id="envelope" type="button" aria-label="Abrir la carta de Navidad" aria-expanded="false" aria-controls="letter">
+    <span class="env-base"></span><span class="env-inside"></span>
+    <span class="env-note"><i>Para Sasha, con amor</i><small>25 DE DICIEMBRE</small><span aria-hidden="true">♡</span></span>
+    <span class="fold-left"></span><span class="fold-right"></span><span class="fold-bottom"></span><span class="to">Para mi enanita hermosa</span>
+    <span class="flap"><span class="flap-lining"></span></span><span class="seal"><span>16</span></span>
+  </button>
+  <button class="open-btn" id="openButton" type="button" aria-controls="letter">Abrir mi carta <span aria-hidden="true">♡</span></button>
+  <p class="hint">Una última carta, de mi corazón al tuyo.</p>
+</section>
+<article class="letter" id="letter" tabindex="-1" hidden>
+  <header class="letter-header">
+    <div class="ornament" aria-hidden="true">✧ ♡ ✧</div>
+    <div class="date">Navidad · 2026</div>
+    <h2>Mi regalo más valioso</h2>
+  </header>
+  <div class="body">
+    <p class="salute">Mi enanita hermosa:</p>
+    <p class="first">Cuando empecé a pensar en el regalo del día 25, quería que fuera algo muy especial. Al ser el último día de nuestro calendario de Adviento, pensé muchísimo en comprarte algo caro, algo que estuviera a la altura de lo importante que sos para mí.</p>
+    <p>Pero, en esa búsqueda, me di cuenta de que lo más valioso que podía regalarte no tenía precio. Era mi amor, mi compañía y mi promesa de cuidarte siempre.</p>
+    <p>Quise aprovechar estos 25 días para festejar nuestro amor, recorrer nuestra historia, recordar lo que vivimos, imaginar nuestro futuro y, sobre todo, expresarte lo muchísimo que te amo.</p>
+    <p>Sos la persona más especial de mi vida. Me emociona pensar que nos conocimos siendo dos nenes y que hoy, más de ocho años después, seguimos creciendo juntos, soñando con recibirnos, tener nuestra casita y formar nuestra propia familia.</p>
+    <p class="emphasis">No sé qué nos deparará la vida, pero sí sé con quién quiero vivirla. <strong>Con vos.</strong></p>
+    <p>Ojalá algún día pueda darte todas las cosas que soñás y que tanto te merecés. Mientras tanto, quiero que nunca te falten mis abrazos, mis besos, mi compañía y todo el amor que tengo para darte.</p>
+    <p>Hoy termina nuestro calendario, pero no mis ganas de sorprenderte, mimarte y enamorarte todos los días.</p>
+    <p>Gracias por compartir conmigo una Navidad más y por seguir eligiéndome después de tantos años.</p>
+    <p>Y bueno, tampoco podía dejarte sin un último regalito. Tengo una pequeña sorpresa para vos, mi amor. Espero que te guste. ❤️</p>
+    <p>Feliz Navidad, mi enanita hermosa.</p>
+    <p>Te amo con todo mi corazón.</p>
+    <p class="closing">Tu Santi, siempre. ♡</p>
+    <div class="signature-date">16 · 08 · 2018</div>
+  </div>
+  <div class="end-mark" aria-hidden="true">✧ ─ ♡ ─ ✧</div>
+</article>
+<section class="gift-section" id="giftSection" hidden aria-labelledby="giftTitle">
+  <h2 id="giftTitle">Un último regalito</h2>
+  <p id="giftIntro">Antes de terminar, hay una pequeña sorpresa esperándote.</p>
+  <div class="present" aria-hidden="true"><span class="present-glow"></span><span class="box-body"></span><span class="box-lid"><span class="bow"></span></span></div>
+  <button class="gift-btn" id="giftButton" type="button" aria-expanded="false" aria-controls="giftMessage">Abrir mi sorpresa ♡</button>
+  <div class="gift-message" id="giftMessage" tabindex="-1" hidden>
+    <div class="heart" aria-hidden="true">♡</div>
+    <h3>¡Tu regalo te espera!</h3>
+    <p>Esta vez no está dentro de la pantalla. Tengo un regalito de verdad para darte, mi amor.</p>
+    <p class="love">Feliz Navidad, mi enanita hermosa. Te amo.</p>
+  </div>
+</section>
+<footer id="footer" hidden>
+  <div class="foot-heart" aria-hidden="true">♡</div>
+  <div>25 días de regalos. Una vida para seguir eligiéndonos.</div>
+  <button type="button" class="restart" id="restart">Volver a abrir la carta</button>
+</footer>
+</main>
+<div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
+<script>
+(()=>{const $=id=>document.getElementById(id),reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches,scroll=el=>el.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});let opened=false,revealed=false,openTimer;
+const particles=$('particles');for(let i=0;i<24;i++){const e=document.createElement('span');e.className='particle';e.textContent=['✧','·','❄','♡'][i%4];e.style.left=((i*37+13)%100)+'%';e.style.animationDuration=(11+i%10)+'s';e.style.animationDelay=(-i*1.76)+'s';e.style.setProperty('--drift',((i*29)%130-65)+'px');e.style.fontSize=(10+i%9)+'px';particles.append(e);}
+function open(){if(opened)return;opened=true;$('envelope').classList.add('opened');$('envelopePanel').classList.add('is-open');$('envelope').setAttribute('aria-expanded','true');$('envelope').disabled=true;$('openButton').disabled=true;openTimer=setTimeout(()=>{$('letter').hidden=false;$('giftSection').hidden=false;$('footer').hidden=false;$('letter').focus({preventScroll:true});scroll($('letter'));},reduced?0:1150)}
+function burst(){if(reduced)return;const bounds=$('giftButton').getBoundingClientRect(),layer=$('burstLayer');for(let i=0;i<24;i++){const s=document.createElement('span'),angle=i*Math.PI*2/24,dist=80+(i*31)%135;s.className='burst';s.textContent=i%3?'♡':'✧';s.style.left=(bounds.left+bounds.width/2)+'px';s.style.top=(bounds.top+bounds.height/2)+'px';s.style.setProperty('--x',Math.cos(angle)*dist+'px');s.style.setProperty('--y',(Math.sin(angle)*dist-35)+'px');s.style.setProperty('--r',((i*53)%240-120)+'deg');layer.append(s);s.addEventListener('animationend',()=>s.remove(),{once:true});}}
+function reveal(){if(revealed)return;revealed=true;burst();$('giftSection').classList.add('revealed');$('giftButton').setAttribute('aria-expanded','true');$('giftButton').hidden=true;$('giftIntro').hidden=true;$('giftMessage').hidden=false;$('giftMessage').focus({preventScroll:true});scroll($('giftMessage'));}
+function reset(){clearTimeout(openTimer);opened=false;revealed=false;$('envelopePanel').classList.remove('is-open');$('envelope').classList.remove('opened');$('envelope').disabled=false;$('openButton').disabled=false;$('envelope').setAttribute('aria-expanded','false');$('letter').hidden=true;$('giftSection').hidden=true;$('footer').hidden=true;$('giftSection').classList.remove('revealed');$('giftButton').hidden=false;$('giftButton').setAttribute('aria-expanded','false');$('giftIntro').hidden=false;$('giftMessage').hidden=true;$('envelope').focus({preventScroll:true});scroll($('envelopePanel'))}
+$('openButton').addEventListener('click',open);$('envelope').addEventListener('click',open);$('giftButton').addEventListener('click',reveal);$('restart').addEventListener('click',reset);
+})();
+</script>
+</body>
+</html>
