@@ -395,6 +395,7 @@ dialog p {
 // REGALOS: iremos completando esta sección.
 
 const regalos = {
+  25: {titulo:'Mi regalo más valioso',mensaje:'',cartaFinal:true},
   24: {titulo:'Operación ROSE',mensaje:'',operacionRose:true},
   23: {titulo:'Ocho Navidades con vos',mensaje:'',esferaNavidad:true},
   22: {titulo:'La aventura de Oli y Chimuelo',mensaje:'',aventuraMascotas:true},
@@ -619,10 +620,10 @@ function abrir(n) {
   document.getElementById('icono').textContent =
     disponible ? '💌' : '🎀';
 
-  if (disponible && (regalo.expediente || regalo.floreria || regalo.farmacia || regalo.anticipada || regalo.boutique || regalo.museo || regalo.abrazo || regalo.cine || regalo.crucigrama || regalo.restaurante || regalo.planetario || regalo.bandaSonora || regalo.nuestroHogar || regalo.aventuraMascotas || regalo.esferaNavidad || regalo.operacionRose)) {
+  if (disponible && (regalo.expediente || regalo.floreria || regalo.farmacia || regalo.anticipada || regalo.boutique || regalo.museo || regalo.abrazo || regalo.cine || regalo.crucigrama || regalo.restaurante || regalo.planetario || regalo.bandaSonora || regalo.nuestroHogar || regalo.aventuraMascotas || regalo.esferaNavidad || regalo.operacionRose || regalo.cartaFinal)) {
     abiertos.add(n);
     try { localStorage.setItem(clave, JSON.stringify([...abiertos])); } catch(e) {}
-    window.location.href = regalo.operacionRose ? 'dia-24.html' : regalo.esferaNavidad ? 'dia-23.html' : regalo.aventuraMascotas ? 'dia-22.html' : regalo.nuestroHogar ? 'dia-21.html' : regalo.bandaSonora ? 'dia-20.html' : regalo.planetario ? 'dia-19.html' : regalo.restaurante ? 'dia-18.html' : regalo.crucigrama ? 'dia-17.html' : regalo.cine ? 'dia-16.html' : regalo.abrazo ? 'dia-15.html' : regalo.museo ? 'dia-14.html' : regalo.boutique ? 'dia-13.html' : regalo.anticipada ? 'dia-12.html' : regalo.farmacia ? 'dia-11.html' : regalo.floreria ? 'dia-10.html' : 'dia-9.html';
+    window.location.href = regalo.cartaFinal ? 'dia-25.html' : regalo.operacionRose ? 'dia-24.html' : regalo.esferaNavidad ? 'dia-23.html' : regalo.aventuraMascotas ? 'dia-22.html' : regalo.nuestroHogar ? 'dia-21.html' : regalo.bandaSonora ? 'dia-20.html' : regalo.planetario ? 'dia-19.html' : regalo.restaurante ? 'dia-18.html' : regalo.crucigrama ? 'dia-17.html' : regalo.cine ? 'dia-16.html' : regalo.abrazo ? 'dia-15.html' : regalo.museo ? 'dia-14.html' : regalo.boutique ? 'dia-13.html' : regalo.anticipada ? 'dia-12.html' : regalo.farmacia ? 'dia-11.html' : regalo.floreria ? 'dia-10.html' : 'dia-9.html';
     return;
   }
   if (disponible) {
